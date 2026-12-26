@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1b">
+<title>Galaksens skjebne</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="wrap">
+<header><div class="eyebrow">EIT SKJULT-FRAKSJONSSPEL</div><h1>GALAKSENS <span>SKJEBNE</span></h1><p class="sub">Vel side. Skjul identiteten. Endre galaksen.</p></header>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<section id="home" class="panel home">
+  <h2>Vel korleis du vil spele</h2>
+  <label for="hostName">Namnet ditt</label><input id="hostName" maxlength="18" placeholder="Skriv spelarnamn">
+  <button id="createBtn" class="primary wide">Opprett spelrom</button>
+  <div class="or">ELLER BLI MED I EIT SPEL</div>
+  <label for="joinName">Namnet ditt</label><input id="joinName" maxlength="18" placeholder="Skriv spelarnamn">
+  <label for="joinCode">Spelkode</label><input id="joinCode" maxlength="5" placeholder="T.d. X7K92" autocapitalize="characters">
+  <button id="joinBtn" class="secondary wide">Bli med i spel</button>
+</section>
+
+<section id="lobby" class="panel hidden">
+  <div class="row between"><div><div class="eyebrow">SPELROM</div><h2 id="roomCode" class="code">-----</h2></div><button id="copyCode" class="secondary">Kopier kode</button></div>
+  <p class="muted">Del koden med dei andre. Dei kan bli med frå kvar sin mobil.</p>
+  <div class="statline"><strong id="playerCount">0</strong><span>spelarar i lobbyen · 5–20 trengst</span></div>
+  <div id="lobbyPlayers" class="playerlist"></div>
+  <button id="startBtn" class="primary wide hidden">Start spelet</button>
+  <p id="hostHint" class="muted"></p>
+</section>
+
+<section id="game" class="hidden">
+  <div class="panel statusbar">
+    <div><span class="eyebrow">RUNDE</span><strong id="round">1</strong></div>
+    <div><span class="eyebrow">AVVISTE VAL</span><strong id="fails">0/3</strong></div>
+    <div><span class="eyebrow">DU ER</span><strong id="myName">Spelar</strong></div>
+  </div>
+  <div class="panel tracks">
+    <h2>Holocron-spora</h2>
+    <div class="tracklabel blue">JEDI HOLCRON <b id="jediCount">0/5</b></div><div id="jediTrack" class="track"></div>
+    <div class="tracklabel red">SITH HOLOCRON <b id="sithCount">0/6</b></div><div id="sithTrack" class="track"></div>
+  </div>
+  <div id="action" class="panel action"><h2>Vent litt …</h2></div>
+  <div class="panel"><h2>Spelarane</h2><div id="gamePlayers" class="playerlist"></div></div>
+</section>
+<footer>Prototype · Lagre gjerne nettsida på heimskjermen når ho er publisert.</footer>
+</main>
+<script src="/socket.io/socket.io.js"></script><script src="/client.js"></script>
+</body></html>
